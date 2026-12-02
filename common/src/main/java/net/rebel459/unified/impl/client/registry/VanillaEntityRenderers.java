@@ -36,8 +36,14 @@ public class VanillaEntityRenderers {
 
     private static Identifier getLayerName(Identifier id, String type) {
         String path = id.getPath();
-        int suffixStart = path.lastIndexOf('_');
-        String name = suffixStart >= 0 ? path.substring(0, suffixStart) : path;
+        String suffix = "_" + type;
+        String name;
+        if (path.endsWith(suffix)) {
+            name = path.substring(0, path.length() - suffix.length());
+        } else {
+            int suffixStart = path.lastIndexOf('_');
+            name = suffixStart >= 0 ? path.substring(0, suffixStart) : path;
+        }
         return Identifier.fromNamespaceAndPath(id.getNamespace(), type + "/" + name);
     }
 }
